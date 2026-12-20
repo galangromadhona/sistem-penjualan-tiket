@@ -14,7 +14,7 @@ export function pesanTiket(idAcara, jumlah, namaPemesan) {
     idAcara,
     namaPemesan,
     jumlah,
-    total: jumlah * acara.harga,
+    total: jumlah * acara.harga * 0.5,
   };
   riwayat.push(pesanan);
   return pesanan;
