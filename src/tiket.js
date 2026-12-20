@@ -3,6 +3,10 @@ export function sisaKuota(acara) {
 }
 
 export function kurangiKuota(acara, jumlah) {
+  const sisa = sisaKuota(acara);
+  if (jumlah > sisa) {
+    return { sukses: false, pesan: `Sisa tiket hanya ${sisa}` };
+  }
   acara.terjual += jumlah;
-  return sisaKuota(acara);
+  return { sukses: true, sisa: sisaKuota(acara) };
 }
