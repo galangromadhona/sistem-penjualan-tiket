@@ -1,3 +1,11 @@
+import { getConfig } from '../config/index.js';
+const env = new URLSearchParams(location.search).get('env') || 'development';
+const cfg = getConfig(env);
+
+document.title = cfg.namaApp;
+document.getElementById('judul').textContent = cfg.namaApp;
+document.getElementById('info-env').textContent =
+  `Lingkungan: ${cfg.env} | Maks. tiket per pesanan: ${cfg.maxTiketPerPesanan}`;
 import { daftarAcara } from './acara.js';
 import { sisaKuota } from './tiket.js';
 import { pesanTiket } from './pemesanan.js';
@@ -28,7 +36,10 @@ form.addEventListener('submit', (e) => {
   const nama = document.getElementById('nama').value.trim();
   const idAcara = Number(pilih.value);
   const jumlah = Number(document.getElementById('jumlah').value);
-
+  if (jumlah > cfg.maxTiketPerPesanan) {
+    pesanEl.textContent = `Gagal: maksimal ${cfg.maxTiketPerPesanan} tiket per pesanan`;
+    return;
+  }
   try {
     const p = pesanTiket(idAcara, jumlah, nama);
     pesanEl.textContent = `Berhasil! ${p.namaPemesan} memesan ${p.jumlah} tiket, total Rp${p.total.toLocaleString('id-ID')}`;
