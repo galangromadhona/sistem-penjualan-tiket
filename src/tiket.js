@@ -5,8 +5,8 @@ export function sisaKuota(acara) {
 export function kurangiKuota(acara, jumlah) {
   const sisa = sisaKuota(acara);
   if (jumlah > sisa) {
-    return { sukses: false, pesan: `Sisa tiket hanya ${sisa}` };
+    throw new Error(`Kuota tiket tidak mencukupi, sisa tiket ${sisa}`);
   }
   acara.terjual += jumlah;
-  return { sukses: true, sisa: sisaKuota(acara) };
+  return sisaKuota(acara);
 }
